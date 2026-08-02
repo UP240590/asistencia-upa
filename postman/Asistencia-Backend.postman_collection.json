@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Sistema de Asistencia y Cursos - UPA (Backend real)",
+    "description": "Coleccion para probar el backend NestJS real. Base URL por defecto: http://localhost:3000/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000/api" },
+    { "key": "userId", "value": "" },
+    { "key": "courseId", "value": "" },
+    { "key": "sessionId", "value": "" },
+    { "key": "attendanceId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Crear usuario",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/users",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Rafael Gomez\",\n  \"email\": \"rafael2@upa.edu.sv\",\n  \"password\": \"Password123!\",\n  \"role\": \"student\",\n  \"carnet\": \"UPA-2023-0105\"\n}" }
+          }
+        },
+        { "name": "Listar usuarios", "request": { "method": "GET", "url": "{{base_url}}/users" } },
+        { "name": "Obtener usuario por ID", "request": { "method": "GET", "url": "{{base_url}}/users/{{userId}}" } },
+        {
+          "name": "Actualizar usuario",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/users/{{userId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Rafael Gomez Actualizado\"\n}" }
+          }
+        },
+        { "name": "Eliminar usuario", "request": { "method": "DELETE", "url": "{{base_url}}/users/{{userId}}" } }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Crear curso",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/courses",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Etica del Hacking\",\n  \"code\": \"EH-220\",\n  \"professor\": \"{{userId}}\",\n  \"credits\": 3,\n  \"schedule\": { \"days\": [\"Viernes\"], \"startTime\": \"08:00\", \"endTime\": \"10:00\" }\n}" }
+          }
+        },
+        { "name": "Listar cursos", "request": { "method": "GET", "url": "{{base_url}}/courses" } },
+        { "name": "Obtener curso por ID", "request": { "method": "GET", "url": "{{base_url}}/courses/{{courseId}}" } },
+        {
+          "name": "Actualizar curso",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/courses/{{courseId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"credits\": 4\n}" }
+          }
+        },
+        { "name": "Eliminar curso", "request": { "method": "DELETE", "url": "{{base_url}}/courses/{{courseId}}" } }
+      ]
+    },
+    {
+      "name": "Sessions",
+      "item": [
+        {
+          "name": "Crear sesion",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/sessions",
+            "body": { "mode": "raw", "raw": "{\n  \"course\": \"{{courseId}}\",\n  \"date\": \"2026-08-10\",\n  \"topic\": \"Introduccion al pentesting\"\n}" }
+          }
+        },
+        { "name": "Listar sesiones", "request": { "method": "GET", "url": "{{base_url}}/sessions" } },
+        { "name": "Obtener sesion por ID", "request": { "method": "GET", "url": "{{base_url}}/sessions/{{sessionId}}" } },
+        {
+          "name": "Actualizar sesion",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/sessions/{{sessionId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"topic\": \"Actualizado\"\n}" }
+          }
+        },
+        { "name": "Eliminar sesion", "request": { "method": "DELETE", "url": "{{base_url}}/sessions/{{sessionId}}" } }
+      ]
+    },
+    {
+      "name": "Attendances",
+      "item": [
+        {
+          "name": "Registrar asistencia",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/attendances",
+            "body": { "mode": "raw", "raw": "{\n  \"student\": \"{{userId}}\",\n  \"session\": \"{{sessionId}}\",\n  \"status\": \"presente\"\n}" }
+          }
+        },
+        { "name": "Listar asistencias", "request": { "method": "GET", "url": "{{base_url}}/attendances" } },
+        { "name": "Obtener asistencia por ID", "request": { "method": "GET", "url": "{{base_url}}/attendances/{{attendanceId}}" } },
+        {
+          "name": "Actualizar asistencia",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/attendances/{{attendanceId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"justificado\"\n}" }
+          }
+        },
+        { "name": "Eliminar asistencia", "request": { "method": "DELETE", "url": "{{base_url}}/attendances/{{attendanceId}}" } }
+      ]
+    },
+    {
+      "name": "Consultas Avanzadas (Aggregations)",
+      "item": [
+        {
+          "name": "Porcentaje de asistencia por curso",
+          "request": { "method": "GET", "url": "{{base_url}}/reports/attendance-rate" },
+          "description": "Relaciona sessions -> attendances -> courses con $lookup, $group y $project."
+        },
+        {
+          "name": "Estudiantes en riesgo por inasistencia",
+          "request": { "method": "GET", "url": "{{base_url}}/reports/at-risk-students?threshold=75" },
+          "description": "Relaciona attendances -> sessions -> users -> courses, agrupando por {estudiante, curso}."
+        }
+      ]
+    }
+  ]
+}
